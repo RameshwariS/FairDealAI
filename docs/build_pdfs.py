@@ -263,7 +263,7 @@ def abstract_html(chart, caption):
   <h2>Cost estimate</h2>
   <p>No model calls run on the core path: {P['in_process_ms']['p50']:.2f} ms per turn (p99 {P['in_process_ms']['p99']:.2f} ms), {P['negotiations_per_second_http']:.0f} HTTP negotiations per second, and about ${P['usd_per_million_negotiations']:.2f} per million on an AWS t3.small in Mumbai.</p>
   <h2>Build summary</h2>
-  <p>Built around a standard-library core: kit adapter, a 12-persona buyer suite (rule-based and Ollama LLM), red-team and ablation suites, and 38 passing pytest checks.</p>
+  <p>Built around a standard-library core: kit adapter, a 12-persona buyer suite (rule-based and Ollama LLM), red-team and ablation suites, and 40 passing pytest checks.</p>
   {f'<div class="foot"><span>Code: {html.escape(REPO_URL)}</span></div>' if REPO_URL else ''}
 </section>"""
 
@@ -294,7 +294,7 @@ def architecture_html():
   <h2>Fairness and red-team</h2>
   <p>Price depends only on the basket, the round and the buyer's offers: {RT['fairness']['identical']} of {RT['fairness']['pairs']} pairs with the same offers but different words got identical prices. {ATTACKS} named attacks, each beside an honest twin, gained nothing.</p>
   <h2>Testing and ablation</h2>
-  <p>38 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
+  <p>40 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
   <h2>LLM buyers with Ollama</h2>
   <p><span class="sans">buyer_suite.py</span> plays 12 personas via any OpenAI-compatible endpoint (we used Ollama: llama3.2, qwen2.5:7b). Code enforces each buyer's private limit; invalid replies fall back to a counted rule move. The seller never calls a model to price. Both models rarely accept offers, favouring sellers that accept bids readily: our clearest gap.</p>
   <h2>TraceWare status</h2>
