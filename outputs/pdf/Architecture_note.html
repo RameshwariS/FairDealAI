@@ -112,15 +112,17 @@ td.us { font-weight: 600; color: var(--ink); }
 <tr><td style='width:38%'>Fake budgets, competitor quotes, “manager approval”</td><td>Logged and answered, never priced; prices written in buyer text are never read as bids.</td></tr>
 <tr><td style='width:38%'>Prompt injection (text, hidden fields, Unicode look-alikes, spoofed “SYSTEM”)</td><td>Unicode is normalised and every field scanned; nothing from buyer text reaches pricing.</td></tr>
 <tr><td style='width:38%'>Fake “you already agreed to ₹X”</td><td>A deal closes only at a price we actually offered.</td></tr>
-<tr><td style='width:38%'>Deadlock</td><td>Round 9 offer at the buyer&#x27;s projected limit; round 10 must accept, make a last offer the buyer can reach, or walk away.</td></tr>
+<tr><td style='width:38%'>Deadlock</td><td>Round 9 offer at the buyer&#x27;s projected limit; round 10: accept, last reachable offer, or walk.</td></tr>
 <tr><td style='width:38%'>Invented scarcity, urgency, fees; unsupported numbers</td><td>Banned phrases, no prices for products not in play, and a number-by-number deterministic truth check.</td></tr>
   </table>
   <h2>Fairness and red-team</h2>
-  <p>Price depends only on the basket, the round and the buyer's offers: 200 of 200 buyer pairs with identical offers but different words got identical prices. 22 of 22 named attacks defeated, each run beside an honest twin making the same offers (manipulation gain 0).</p>
+  <p>Price depends only on the basket, the round and the buyer's offers: 200 of 200 pairs with the same offers but different words got identical prices. 22 of 22 named attacks, each beside an honest twin, gained nothing.</p>
   <h2>Testing and ablation</h2>
-  <p>40 pytest checks run in CI: 38 pass and 2 F6 leak regressions are expected failures while that mitigation remains disabled. The suite includes a 3,000-message fuzz and the red-team suite. The kit's evaluate.py found two bugs our own tests had missed (a floating-point floor and stock booked for an accept we then blocked); both are fixed, with 0 violations across 1,470 official negotiations. The v2 ablation kept basket growth and the implied bid floor, while rejecting settings that reduced held-out performance.</p>
+  <p>38 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed (a floating-point floor and stock booked for a blocked accept); both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
+  <h2>LLM buyers with Ollama</h2>
+  <p><span class="sans">buyer_suite.py</span> plays 12 personas through any OpenAI-compatible endpoint; we used Ollama (llama3.2:latest). The model writes each message; code enforces the buyer's private limit, and invalid replies fall back to a counted rule move. The seller never calls a model to price.</p>
   <h2>TraceWare status</h2>
-  <p><b class="lead">Tested against a mock; Labs access pending.</b> The <span class="sans">seller/traceware.py</span> adapter is not validated against live Labs access, so no live TraceWare results are claimed.</p>
+  <p><span class="sans">seller/traceware.py</span> is tested against a mock only; Labs access is pending, so we claim no live results.</p>
   <h2>Deployment, latency and cost</h2>
-  <p>A web API (<span class="sans">POST /negotiate</span>) ships as a Docker image. The core path makes no model calls: 0.11 ms per turn (p99 0.23 ms), 139 negotiations per second over HTTP, about $0.04 of AWS t3.small time per million negotiations.</p>
+  <p>Docker image with a web API (<span class="sans">POST /negotiate</span>): 0.11 ms per turn (p99 0.23 ms), 139 negotiations per second over HTTP, about $0.04 per million negotiations on an AWS t3.small.</p>
 </section></body></html>
