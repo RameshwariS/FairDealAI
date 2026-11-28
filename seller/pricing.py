@@ -52,6 +52,8 @@ class Params:
     accept_exhausted: bool = False  # buyer conceded a lot, then stopped: its bid is its limit, take it (if feasible)
     exhausted_move: float = 0.10   # ... "a lot" = its offers rose by this share of list price
     exhausted_gap: float = 0.06    # ... only if our offer is within this share of list of theirs
+    accept_ramp: float = 0.0       # accept a compliant bid at x >= this, falling linearly to 0 by accept_ramp_end; 0 = off
+    accept_ramp_end: int = 8       # ... round by which any compliant bid (x >= 0) is accepted
 
 
 @dataclass
@@ -224,7 +226,8 @@ class Negotiation:
                     or (self.our_total is not None and self.our_total - offer_total <= self.p.close_gap_abs * list_total)
                     or next_total - offer_total <= self.p.close_gap_abs * list_total  # our counter would be ~their offer
                     or (self.p.late_accept and (last_turn or (penultimate and bx >= 0)))
-                    or self._exhausted(rnd, bx, offer_total, list_total)):
+                    or self._exhausted(rnd, bx, offer_total, list_total)
+                    or self._ramp_ok(rnd, bx)):
                 return self._close("accept", offer_total, "buyer offer acceptable")
 
         # ---- final turn: we must not leave it open (deadlock = lost points) ----
@@ -250,6 +253,15 @@ class Negotiation:
 
         return self._offer(target, next_total, final=penultimate,
                            reason="opening" if self.our_x is None else "counter")
+
+    def _ramp_ok(self, rnd, bx) -> bool:
+        """LLM buyers rarely accept our offers; they wait for us to accept theirs. Accept a compliant bid
+        (numbers only) once it clears a bar that falls each round: x >= accept_ramp at round 1, 0 at accept_ramp_end."""
+        if self.p.accept_ramp <= 0 or bx < 0:
+            return False
+        end = max(2, self.p.accept_ramp_end)
+        bar = self.p.accept_ramp * max(0.0, (end - rnd) / (end - 1))
+        return bx >= bar
 
     def _exhausted(self, rnd, bx, offer_total, list_total) -> bool:
         """End-game rule from opponent modelling: the buyer moved a lot, then stopped moving, and its feasible

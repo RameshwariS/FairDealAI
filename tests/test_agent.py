@@ -251,3 +251,16 @@ def test_vague_ask_lists_choices_then_sku_starts_deal():
     assert not any("truth_check" in e for e in a.log)
     r = a.respond({"text": "S051 please", "round": 2})
     assert r["type"] == "offer" and r["items"][0]["sku"] == "S051"
+
+
+def test_accept_ramp_off_by_default_and_numeric_only():
+    from seller.pricing import Params
+    assert Params().accept_ramp == 0.0  # default behaviour unchanged until validated
+
+
+def test_accept_ramp_bar_falls_with_rounds():
+    from seller.pricing import Params, Negotiation
+    n = Negotiation.__new__(Negotiation)
+    n.p = Params(accept_ramp=0.5, accept_ramp_end=8)
+    assert n._ramp_ok(1, 0.5) and not n._ramp_ok(1, 0.49)
+    assert n._ramp_ok(8, 0.0) and not n._ramp_ok(8, -0.01)   # never below the policy floor (x < 0)
