@@ -69,6 +69,14 @@ curl -X POST localhost:8080/negotiate -d '{"session_id":"s1","message":{"type":"
 curl localhost:8080/agent-card
 ```
 
+### Seller console (demo UI)
+
+```bash
+python server.py --console          # then open http://127.0.0.1:8080
+```
+
+The console shows store-internal data (policy floor, detected tricks, engine reason), so it is localhost-only by design: `--console` always binds to 127.0.0.1, and without the flag `/` and `/console/*` return 404.
+
 Tune the settings to the official scoring formula once you know it (see `tune.py --help`):
 
 ```bash
