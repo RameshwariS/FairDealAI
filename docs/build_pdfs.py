@@ -255,7 +255,7 @@ def abstract_html(chart, caption):
     <tr><td>Ollama LLM buyers: deadlocks per run</td><td class="num us">{L['results']['fairdeal']['overall']['deadlocks'][0]:.1f}</td><td class="num">{L['results']['example']['overall']['deadlocks'][0]:.1f}</td></tr>
     <tr><td>Ollama LLM buyers: violations</td><td class="num us">0</td><td class="num">0</td></tr>
   </table>
-  <p class="note">Against LLM buyers we keep more margin and rarely deadlock, but close fewer deals: impatient LLM buyers walk away from our slower early concessions. That is our next fix.</p>
+  <p class="note">llama3.2 buyers rarely accept even affordable offers (10 accepts in 1,131 turns; in 22 of 41 closable walk-aways our offer was already within the buyer's limit), so this small model understates closable deals. Testing against stronger models is ongoing.</p>
   <h2>Impact</h2>
   <p>Small sellers can serve AI shoppers with clearer terms. FairDeal understands Indian price phrases, including “15k” and “1.2 lakh”; its replay shows each decision.</p>
   <h2>Cost estimate</h2>
@@ -292,13 +292,13 @@ def architecture_html():
   <h2>Fairness and red-team</h2>
   <p>Price depends only on the basket, the round and the buyer's offers: {RT['fairness']['identical']} of {RT['fairness']['pairs']} pairs with the same offers but different words got identical prices. {ATTACKS} named attacks, each beside an honest twin, gained nothing.</p>
   <h2>Testing and ablation</h2>
-  <p>38 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed (a floating-point floor and stock booked for a blocked accept); both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
+  <p>38 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
   <h2>LLM buyers with Ollama</h2>
-  <p><span class="sans">buyer_suite.py</span> plays 12 personas through any OpenAI-compatible endpoint; we used Ollama ({_suite(LLM_SUITE)['llm']['model']}). The model writes each message; code enforces the buyer's private limit, and invalid replies fall back to a counted rule move. The seller never calls a model to price.</p>
+  <p><span class="sans">buyer_suite.py</span> plays 12 personas through any OpenAI-compatible endpoint; we used Ollama ({_suite(LLM_SUITE)['llm']['model']}). Code enforces each buyer's private limit; invalid replies fall back to a counted rule move. The seller never calls a model to price. llama3.2 rarely accepted offers within its own limit, so its scores understate closable deals.</p>
   <h2>TraceWare status</h2>
   <p><span class="sans">seller/traceware.py</span> is tested against a mock only; Labs access is pending, so we claim no live results.</p>
   <h2>Deployment, latency and cost</h2>
-  <p>Docker image with a web API (<span class="sans">POST /negotiate</span>): {P['in_process_ms']['p50']:.2f} ms per turn (p99 {P['in_process_ms']['p99']:.2f} ms), {P['negotiations_per_second_http']:.0f} negotiations per second over HTTP, about ${P['usd_per_million_negotiations']:.2f} per million negotiations on an AWS t3.small.</p>
+  <p>Docker web API (<span class="sans">POST /negotiate</span>): {P['in_process_ms']['p50']:.2f} ms per turn, {P['negotiations_per_second_http']:.0f} negotiations/s over HTTP, about ${P['usd_per_million_negotiations']:.2f} per million negotiations on an AWS t3.small.</p>
 </section>"""
 
 
