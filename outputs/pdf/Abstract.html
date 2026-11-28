@@ -149,11 +149,12 @@ td.us { font-weight: 600; color: var(--ink); }
   <table>
     <tr><th></th><th class="num">FairDeal AI</th><th class="num">Kit example seller</th></tr>
     <tr><td>Rule-based personas, held out: score</td><td class="num us">44.2</td><td class="num">33.5</td></tr>
-    <tr><td>Ollama LLM buyers: score</td><td class="num us">35.0</td><td class="num">43.0</td></tr>
-    <tr><td>Ollama LLM buyers: deadlocks per run</td><td class="num us">0.7</td><td class="num">7.0</td></tr>
-    <tr><td>Ollama LLM buyers: violations</td><td class="num us">0</td><td class="num">0</td></tr>
+    <tr><td>qwen2.5:7b buyers (36 each): score</td><td class="num us">33.6</td><td class="num">45.3</td></tr>
+    <tr><td>llama3.2 buyers: score</td><td class="num us">35.0</td><td class="num">43.0</td></tr>
+    <tr><td>llama3.2 buyers: deadlocks per run</td><td class="num us">0.7</td><td class="num">7.0</td></tr>
+    <tr><td>LLM buyers: violations</td><td class="num us">0</td><td class="num">0</td></tr>
   </table>
-  <p class="note">llama3.2 buyers rarely accept even affordable offers (10 accepts in 1,131 turns; in 22 of 41 closable walk-aways our offer was already within the buyer's limit), so this small model understates closable deals. Testing against stronger models is ongoing.</p>
+  <p class="note">Our main gap. Both models rarely accept offers (llama3.2: 10 accepts in 1,131 turns), so deals close mostly when the seller accepts a bid, and the example seller accepts any compliant one. An earlier-accept rule added only +1.4 on qwen, within noise, so we left it off.</p>
   <h2>Impact</h2>
   <p>Small sellers can serve AI shoppers with clearer terms. FairDeal understands Indian price phrases, including “15k” and “1.2 lakh”; its replay shows each decision.</p>
   <h2>Cost estimate</h2>

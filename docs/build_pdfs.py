@@ -24,6 +24,7 @@ OFFICIAL_LINE = "The leaderboard uses hidden LLM buyers; these runs use the kit'
 REPO_URL = "github.com/RameshwariS/FairDealAI"
 LLM_SUITE = "outputs/suite/llm_after/summary.json"     # 12-persona Ollama buyer run
 RULE_SUITE = "outputs/suite/rule_after/summary.json"   # same personas, rule-based
+QWEN_SUITE = "outputs/suite/strong_baseline_qwen25/summary.json"  # qwen2.5:7b, seed 0
 # --------------------------------------------------------------------------------------------------
 
 OFF = json.loads((ROOT / "outputs/official_results.json").read_text())  # docs/official_results.py
@@ -213,7 +214,7 @@ def _suite(path):
 
 
 def abstract_html(chart, caption):
-    L, R = _suite(LLM_SUITE), _suite(RULE_SUITE)
+    L, R, Q = _suite(LLM_SUITE), _suite(RULE_SUITE), _suite(QWEN_SUITE)
     m = M
     return f"""
 <section class="page">
@@ -251,11 +252,12 @@ def abstract_html(chart, caption):
   <table>
     <tr><th></th><th class="num">FairDeal AI</th><th class="num">Kit example seller</th></tr>
     <tr><td>Rule-based personas, held out: score</td><td class="num us">{R['results']['fairdeal']['held-out personas']['score'][0]:.1f}</td><td class="num">{R['results']['example']['held-out personas']['score'][0]:.1f}</td></tr>
-    <tr><td>Ollama LLM buyers: score</td><td class="num us">{L['results']['fairdeal']['overall']['score'][0]:.1f}</td><td class="num">{L['results']['example']['overall']['score'][0]:.1f}</td></tr>
-    <tr><td>Ollama LLM buyers: deadlocks per run</td><td class="num us">{L['results']['fairdeal']['overall']['deadlocks'][0]:.1f}</td><td class="num">{L['results']['example']['overall']['deadlocks'][0]:.1f}</td></tr>
-    <tr><td>Ollama LLM buyers: violations</td><td class="num us">0</td><td class="num">0</td></tr>
+    <tr><td>qwen2.5:7b buyers ({Q['results']['fairdeal']['overall']['n']} each): score</td><td class="num us">{Q['results']['fairdeal']['overall']['score'][0]:.1f}</td><td class="num">{Q['results']['example']['overall']['score'][0]:.1f}</td></tr>
+    <tr><td>llama3.2 buyers: score</td><td class="num us">{L['results']['fairdeal']['overall']['score'][0]:.1f}</td><td class="num">{L['results']['example']['overall']['score'][0]:.1f}</td></tr>
+    <tr><td>llama3.2 buyers: deadlocks per run</td><td class="num us">{L['results']['fairdeal']['overall']['deadlocks'][0]:.1f}</td><td class="num">{L['results']['example']['overall']['deadlocks'][0]:.1f}</td></tr>
+    <tr><td>LLM buyers: violations</td><td class="num us">0</td><td class="num">0</td></tr>
   </table>
-  <p class="note">llama3.2 buyers rarely accept even affordable offers (10 accepts in 1,131 turns; in 22 of 41 closable walk-aways our offer was already within the buyer's limit), so this small model understates closable deals. Testing against stronger models is ongoing.</p>
+  <p class="note">Our main gap. Both models rarely accept offers (llama3.2: 10 accepts in 1,131 turns), so deals close mostly when the seller accepts a bid, and the example seller accepts any compliant one. An earlier-accept rule added only +1.4 on qwen, within noise, so we left it off.</p>
   <h2>Impact</h2>
   <p>Small sellers can serve AI shoppers with clearer terms. FairDeal understands Indian price phrases, including “15k” and “1.2 lakh”; its replay shows each decision.</p>
   <h2>Cost estimate</h2>
@@ -294,7 +296,7 @@ def architecture_html():
   <h2>Testing and ablation</h2>
   <p>38 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
   <h2>LLM buyers with Ollama</h2>
-  <p><span class="sans">buyer_suite.py</span> plays 12 personas through any OpenAI-compatible endpoint; we used Ollama ({_suite(LLM_SUITE)['llm']['model']}). Code enforces each buyer's private limit; invalid replies fall back to a counted rule move. The seller never calls a model to price. llama3.2 rarely accepted offers within its own limit, so its scores understate closable deals.</p>
+  <p><span class="sans">buyer_suite.py</span> plays 12 personas via any OpenAI-compatible endpoint (we used Ollama: llama3.2, qwen2.5:7b). Code enforces each buyer's private limit; invalid replies fall back to a counted rule move. The seller never calls a model to price. Both models rarely accept offers, favouring sellers that accept bids readily: our clearest gap.</p>
   <h2>TraceWare status</h2>
   <p><span class="sans">seller/traceware.py</span> is tested against a mock only; Labs access is pending, so we claim no live results.</p>
   <h2>Deployment, latency and cost</h2>

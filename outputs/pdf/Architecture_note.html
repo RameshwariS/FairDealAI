@@ -120,7 +120,7 @@ td.us { font-weight: 600; color: var(--ink); }
   <h2>Testing and ablation</h2>
   <p>38 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
   <h2>LLM buyers with Ollama</h2>
-  <p><span class="sans">buyer_suite.py</span> plays 12 personas through any OpenAI-compatible endpoint; we used Ollama (llama3.2:latest). Code enforces each buyer's private limit; invalid replies fall back to a counted rule move. The seller never calls a model to price. llama3.2 rarely accepted offers within its own limit, so its scores understate closable deals.</p>
+  <p><span class="sans">buyer_suite.py</span> plays 12 personas via any OpenAI-compatible endpoint (we used Ollama: llama3.2, qwen2.5:7b). Code enforces each buyer's private limit; invalid replies fall back to a counted rule move. The seller never calls a model to price. Both models rarely accept offers, favouring sellers that accept bids readily: our clearest gap.</p>
   <h2>TraceWare status</h2>
   <p><span class="sans">seller/traceware.py</span> is tested against a mock only; Labs access is pending, so we claim no live results.</p>
   <h2>Deployment, latency and cost</h2>
