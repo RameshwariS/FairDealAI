@@ -48,8 +48,8 @@
   .msg.error { align-self: stretch; max-width: none; background: var(--bad-soft); color: var(--bad); border: 1px solid #f0c8c5; }
   .empty { color: var(--muted); margin: auto; text-align: center; }
   .composer { border-top: 1px solid var(--line); padding: 16px 32px 20px; display: flex; flex-direction: column; gap: 12px; }
-  .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .quick button { text-align: left; font-size: 16px; padding: 8px 12px; background: #fff; color: var(--text);
+  .quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .quick button { text-align: left; font: inherit; font-size: 18px; padding: 7px 14px; background: #fff; color: var(--text);
                   border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
                   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .quick button:hover { border-color: var(--accent); }
@@ -243,7 +243,7 @@
       var out = ref && b.v < lo;
       var cy = out ? T + ph : y(b.v);
       svg.appendChild(el("circle", { cx: x(b.r), cy: cy, r: 6, fill: out ? "#fff" : "#e08a00", stroke: "#e08a00", "stroke-width": 2 }));
-      if (out) svg.appendChild(el("text", { x: x(b.r) + 10, y: cy - 8, "font-size": 14, fill: "#8a5a00" }, "↓ " + money(b.v)));
+      if (out) svg.appendChild(el("text", { x: x(b.r) + 10, y: cy - 8, "font-size": 15, fill: "#8a5a00", "font-weight": 600 }, "↓ " + money(b.v)));
     });
     // legend
     var lg = el("g", { transform: "translate(" + (L + 8) + "," + (T + 4) + ")" });
