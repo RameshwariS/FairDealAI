@@ -137,6 +137,14 @@ def main():
     summary = {"mode": a.mode, "seeds": a.seeds, "n_per_persona_per_seed": a.n_per, "personas": names,
                "params": params, "llm": dict(buyer_suite.LLM_CONFIG, api_key="(env)") if a.mode == "llm" else None,
                "llm_turn_stats": llm_totals, "results": {}}
+    fallback_error_rates = {}
+    for seller, stats in llm_totals.items():
+        turns = stats.get("turns", 0)
+        errors = sum(v for k, v in stats.items() if k.startswith("fallback_error"))
+        fallback_error_rates[seller] = errors / turns if turns else 0.0
+    invalid_llm = a.mode == "llm" and any(rate > 0.10 for rate in fallback_error_rates.values())
+    summary["fallback_error_rates"] = fallback_error_rates
+    summary["valid_llm_run"] = not invalid_llm
     for s in a.sellers:
         res = {}
         for g, members in list(groups.items()) + [(n, [n]) for n in names]:
@@ -147,7 +155,9 @@ def main():
         summary["results"][s] = res
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2))
 
-    hdr = f"# Buyer suite: {label}\n\n"
+    hdr = ("# INVALID LLM RUN\n\nFallback errors exceeded 10% of turns for at least one seller. "
+           "Do not interpret these results as an LLM-buyer evaluation.\n\n" if invalid_llm else "")
+    hdr += f"# Buyer suite: {label}\n\n"
     if a.mode == "llm":
         c = buyer_suite.LLM_CONFIG
         hdr += (f"**Local LLM buyers, not the hidden leaderboard.** Model `{c['model']}`, temperature {c['temperature']}, "
@@ -173,6 +183,8 @@ def main():
     (out_dir / "REPORT.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
     print(f"\nwrote {out_dir}")
+    if invalid_llm:
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

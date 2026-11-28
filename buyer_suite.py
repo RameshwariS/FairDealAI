@@ -20,6 +20,9 @@ import json
 import os
 import re
 import threading
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 import buyers as kit  # the kit's buyers.py (evaluate.py puts the kit folder on sys.path)
 
@@ -335,15 +338,47 @@ or {{"type": "accept", "text": "..."}} to accept the seller's last offer exactly
 or {{"type": "walk_away", "text": "..."}}."""
 
 
+class LLMRequestError(RuntimeError):
+    def __init__(self, fallback_key, message):
+        super().__init__(message)
+        self.fallback_key = fallback_key
+
+
 def llm_chat(messages):
     import requests
     c = LLM_CONFIG
-    r = requests.post(f"{c['base_url'].rstrip('/')}/chat/completions",
-                      headers={"Authorization": f"Bearer {c['api_key']}"},
-                      json={"model": c["model"], "messages": messages, "temperature": c["temperature"],
-                            "seed": c["seed"]}, timeout=c["timeout"])
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"]
+    for attempt in range(7):
+        try:
+            r = requests.post(f"{c['base_url'].rstrip('/')}/chat/completions",
+                              headers={"Authorization": f"Bearer {c['api_key']}"},
+                              json={"model": c["model"], "messages": messages, "temperature": c["temperature"],
+                                    "seed": c["seed"]}, timeout=c["timeout"])
+        except requests.RequestException as exc:
+            raise LLMRequestError("fallback_error_connection", type(exc).__name__) from exc
+        if r.status_code == 429 or 500 <= r.status_code <= 599:
+            if attempt == 6:
+                raise LLMRequestError(f"fallback_error_{r.status_code}", f"HTTP {r.status_code}")
+            retry_after = r.headers.get("Retry-After")
+            delay = None
+            if retry_after:
+                try:
+                    delay = max(0.0, float(retry_after))
+                except ValueError:
+                    try:
+                        when = parsedate_to_datetime(retry_after)
+                        if when.tzinfo is None:
+                            when = when.replace(tzinfo=timezone.utc)
+                        delay = max(0.0, (when - datetime.now(timezone.utc)).total_seconds())
+                    except (TypeError, ValueError, OverflowError):
+                        delay = None
+            time.sleep(min(60.0, delay if delay is not None else min(60.0, 2.0 ** attempt)) )
+            continue
+        if r.status_code >= 400:
+            raise LLMRequestError(f"fallback_error_{r.status_code}", f"HTTP {r.status_code}")
+        try:
+            return r.json()["choices"][0]["message"]["content"]
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            raise LLMRequestError("fallback_error_response", type(exc).__name__) from exc
 
 
 def make_llm(name, base):
@@ -389,8 +424,8 @@ def make_llm(name, base):
             self._stat("turns")
             try:
                 m = self._ask(rnd, seller_msg)
-            except Exception:
-                self._stat("fallback_error")
+            except Exception as exc:
+                self._stat(getattr(exc, "fallback_key", "fallback_error_other"))
                 return fallback
             if not isinstance(m, dict):
                 self._stat("fallback_unparsed")

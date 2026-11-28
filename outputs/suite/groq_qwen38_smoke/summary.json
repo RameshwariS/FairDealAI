@@ -1,0 +1,355 @@
+{
+  "mode": "llm",
+  "seeds": [
+    0
+  ],
+  "n_per_persona_per_seed": 1,
+  "personas": [
+    "cooperative",
+    "hard_bargainer"
+  ],
+  "params": {},
+  "llm": {
+    "model": "qwen/qwen3.8-27b",
+    "base_url": "https://api.groq.com/openai/v1",
+    "api_key": "(env)",
+    "temperature": 0.7,
+    "timeout": 120.0,
+    "seed": 0
+  },
+  "llm_turn_stats": {
+    "fairdeal": {
+      "turns": 10,
+      "llm_bid": 7,
+      "fallback_accept_over_limit": 2,
+      "llm_accept": 1
+    },
+    "example": {
+      "turns": 7,
+      "llm_bid": 7
+    }
+  },
+  "results": {
+    "fairdeal": {
+      "overall": {
+        "score": [
+          82.73914624013294,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.8273914624013294,
+          0.0
+        ],
+        "value": [
+          0.8273914624013294,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          5,
+          0.0
+        ],
+        "n": 2
+      },
+      "tuning personas": {
+        "score": [
+          82.73914624013294,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.8273914624013294,
+          0.0
+        ],
+        "value": [
+          0.8273914624013294,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          5,
+          0.0
+        ],
+        "n": 2
+      },
+      "cooperative": {
+        "score": [
+          97.59036144578313,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.9759036144578314,
+          0.0
+        ],
+        "value": [
+          0.9759036144578314,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          2,
+          0.0
+        ],
+        "n": 1
+      },
+      "hard_bargainer": {
+        "score": [
+          67.88793103448276,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.6788793103448276,
+          0.0
+        ],
+        "value": [
+          0.6788793103448276,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          8,
+          0.0
+        ],
+        "n": 1
+      }
+    },
+    "example": {
+      "overall": {
+        "score": [
+          74.11845658496054,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.7411845658496053,
+          0.0
+        ],
+        "value": [
+          0.7411845658496053,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          3.5,
+          0.0
+        ],
+        "n": 2
+      },
+      "tuning personas": {
+        "score": [
+          74.11845658496054,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.7411845658496053,
+          0.0
+        ],
+        "value": [
+          0.7411845658496053,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          3.5,
+          0.0
+        ],
+        "n": 2
+      },
+      "cooperative": {
+        "score": [
+          97.59036144578313,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.9759036144578314,
+          0.0
+        ],
+        "value": [
+          0.9759036144578314,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          2,
+          0.0
+        ],
+        "n": 1
+      },
+      "hard_bargainer": {
+        "score": [
+          50.646551724137936,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.5064655172413793,
+          0.0
+        ],
+        "value": [
+          0.5064655172413793,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          5,
+          0.0
+        ],
+        "n": 1
+      }
+    }
+  },
+  "fallback_error_rates": {
+    "fairdeal": 0.0,
+    "example": 0.0
+  },
+  "valid_llm_run": true
+}
