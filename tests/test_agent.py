@@ -253,9 +253,10 @@ def test_vague_ask_lists_choices_then_sku_starts_deal():
     assert r["type"] == "offer" and r["items"][0]["sku"] == "S051"
 
 
-def test_accept_ramp_off_by_default_and_numeric_only():
+def test_v3_defaults_validated_on_llm_buyers():
     from seller.pricing import Params
-    assert Params().accept_ramp == 0.0  # default behaviour unchanged until validated
+    # v3: faster early concession + falling accept bar; +5.6 / +6.8 on qwen2.5:7b seeds 0 / 1 (outputs/suite)
+    assert Params().boulware == 0.6 and Params().accept_ramp == 0.5
 
 
 def test_accept_ramp_bar_falls_with_rounds():

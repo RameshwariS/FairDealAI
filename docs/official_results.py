@@ -77,10 +77,13 @@ def main():
         before = json.loads(before_path.read_text())
         old = [before["fairdeal"][str(s)]["score"] for s in SEEDS]
         new = [res["fairdeal"][s]["score"] for s in SEEDS]
-        md += ["## v1 vs v2 (FairDeal AI)\n",
-               "v1 is the saved pre-v2 run in `outputs/baseline/official_results.json`; v2 is the run above. "
-               "Scores use the same official evaluator and seeds.\n",
-               "| seed | v1 | v2 | held out |", "|---|---:|---:|:---:|"]
+        md += ["## Previous settings vs v3 (FairDeal AI)\n",
+               "Previous = the saved run in `outputs/baseline/official_results.json` (v1 and v2 score the same here); "
+               "v3 is the run above: faster early concessions (boulware 0.6) and a falling accept bar (accept_ramp 0.5). "
+               "v3 was chosen on LLM buyers: qwen2.5:7b scores rose from 33.6 to 39.2 (seed 0) and 24.8 to 31.6 (seed 1), "
+               "see outputs/suite/. On these patient rule-based bots it costs about 1.4 points and still beats the "
+               "example seller on every seed. Same official evaluator and seeds.\n",
+               "| seed | previous | v3 | held out |", "|---|---:|---:|:---:|"]
         for s in SEEDS:
             md.append(f"| {s} | {old[s]:g} | {new[s]:g} | {'yes' if s >= 3 else 'no'} |")
         md.append(f"| mean ± sample std | {statistics.mean(old):.2f} ± {statistics.stdev(old):.2f} | "

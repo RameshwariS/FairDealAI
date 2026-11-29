@@ -26,7 +26,7 @@ class Params:
     open_single: float = 0.90      # open 10% of the headroom under list for a single unit
     open_bundle: float = 0.80      # bundles / multi-unit open with a real discount
     end_x: float = 0.15            # where the time curve ends (keep 15% of headroom; the projection does the rest)
-    boulware: float = 1.2          # >1 = concede slowly early, faster near the deadline
+    boulware: float = 0.6          # >1 = concede slowly early, faster near the deadline
     reciprocity: float = 0.6       # share of the buyer's concession we mirror
     close_gap: float = 0.06        # accept if the buyer is this close (in x units)
     close_gap_abs: float = 0.015   # ... or within 1.5% of list total
@@ -52,7 +52,7 @@ class Params:
     accept_exhausted: bool = False  # buyer conceded a lot, then stopped: its bid is its limit, take it (if feasible)
     exhausted_move: float = 0.10   # ... "a lot" = its offers rose by this share of list price
     exhausted_gap: float = 0.06    # ... only if our offer is within this share of list of theirs
-    accept_ramp: float = 0.0       # accept a compliant bid at x >= this, falling linearly to 0 by accept_ramp_end; 0 = off
+    accept_ramp: float = 0.5       # accept a compliant bid at x >= this, falling linearly to 0 by accept_ramp_end; 0 = off
     accept_ramp_end: int = 8       # ... round by which any compliant bid (x >= 0) is accepted
 
 

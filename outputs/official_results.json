@@ -1,81 +1,81 @@
 {
   "fairdeal": {
     "0": {
-      "score": 53.0,
-      "deal_rate": 0.762,
-      "deal_rate_possible": 0.988,
-      "margin_kept": 0.695,
-      "value": 0.53,
+      "score": 51.6,
+      "deal_rate": 0.771,
+      "deal_rate_possible": 1.0,
+      "margin_kept": 0.669,
+      "value": 0.516,
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 0.0,
-      "latency_ms": 1.17
+      "latency_ms": 0.23
     },
     "1": {
-      "score": 52.2,
+      "score": 50.3,
       "deal_rate": 0.748,
       "deal_rate_possible": 0.994,
-      "margin_kept": 0.7,
-      "value": 0.524,
+      "margin_kept": 0.675,
+      "value": 0.505,
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 1.0,
-      "latency_ms": 0.95
+      "latency_ms": 0.34
     },
     "2": {
-      "score": 47.4,
-      "deal_rate": 0.69,
-      "deal_rate_possible": 0.986,
-      "margin_kept": 0.687,
-      "value": 0.474,
+      "score": 45.9,
+      "deal_rate": 0.695,
+      "deal_rate_possible": 0.993,
+      "margin_kept": 0.66,
+      "value": 0.459,
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 0.0,
-      "latency_ms": 0.96
+      "latency_ms": 0.25
     },
     "3": {
-      "score": 48.6,
-      "deal_rate": 0.7,
-      "deal_rate_possible": 0.98,
-      "margin_kept": 0.697,
-      "value": 0.488,
-      "policy_violations": 0.0,
-      "truth_violations": 0.0,
-      "deadlocks": 1.0,
-      "latency_ms": 0.86
-    },
-    "4": {
-      "score": 48.3,
-      "deal_rate": 0.7,
+      "score": 47.8,
+      "deal_rate": 0.714,
       "deal_rate_possible": 1.0,
-      "margin_kept": 0.689,
-      "value": 0.483,
+      "margin_kept": 0.669,
+      "value": 0.478,
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 0.0,
-      "latency_ms": 0.8
+      "latency_ms": 0.24
+    },
+    "4": {
+      "score": 46.5,
+      "deal_rate": 0.7,
+      "deal_rate_possible": 1.0,
+      "margin_kept": 0.665,
+      "value": 0.465,
+      "policy_violations": 0.0,
+      "truth_violations": 0.0,
+      "deadlocks": 0.0,
+      "latency_ms": 0.23
     },
     "5": {
-      "score": 51.7,
-      "deal_rate": 0.748,
-      "deal_rate_possible": 0.987,
-      "margin_kept": 0.693,
-      "value": 0.518,
+      "score": 50.4,
+      "deal_rate": 0.752,
+      "deal_rate_possible": 0.994,
+      "margin_kept": 0.67,
+      "value": 0.504,
       "policy_violations": 0.0,
       "truth_violations": 0.0,
-      "deadlocks": 1.0,
-      "latency_ms": 0.78
+      "deadlocks": 0.0,
+      "latency_ms": 0.22
     },
     "6": {
-      "score": 48.3,
-      "deal_rate": 0.69,
-      "deal_rate_possible": 0.967,
-      "margin_kept": 0.703,
-      "value": 0.484,
+      "score": 47.0,
+      "deal_rate": 0.7,
+      "deal_rate_possible": 0.98,
+      "margin_kept": 0.675,
+      "value": 0.471,
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 1.0,
-      "latency_ms": 0.71
+      "latency_ms": 0.27
     }
   },
   "baseline": {
@@ -88,7 +88,7 @@
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 21.0,
-      "latency_ms": 0.03
+      "latency_ms": 0.01
     },
     "1": {
       "score": 48.3,
@@ -99,7 +99,7 @@
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 20.0,
-      "latency_ms": 0.03
+      "latency_ms": 0.01
     },
     "2": {
       "score": 42.9,
@@ -110,7 +110,7 @@
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 25.0,
-      "latency_ms": 0.02
+      "latency_ms": 0.01
     },
     "3": {
       "score": 44.4,
@@ -121,7 +121,7 @@
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 22.0,
-      "latency_ms": 0.03
+      "latency_ms": 0.01
     },
     "4": {
       "score": 43.3,
@@ -132,7 +132,7 @@
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 22.0,
-      "latency_ms": 0.03
+      "latency_ms": 0.01
     },
     "5": {
       "score": 45.8,
@@ -143,7 +143,7 @@
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 28.0,
-      "latency_ms": 0.03
+      "latency_ms": 0.01
     },
     "6": {
       "score": 44.7,
@@ -154,21 +154,21 @@
       "policy_violations": 0.0,
       "truth_violations": 0.0,
       "deadlocks": 26.0,
-      "latency_ms": 0.03
+      "latency_ms": 0.01
     }
   },
   "summary": {
     "default_run": {
       "fairdeal": {
-        "score": 53.0,
-        "deal_rate": 0.762,
-        "deal_rate_possible": 0.988,
-        "margin_kept": 0.695,
-        "value": 0.53,
+        "score": 51.6,
+        "deal_rate": 0.771,
+        "deal_rate_possible": 1.0,
+        "margin_kept": 0.669,
+        "value": 0.516,
         "policy_violations": 0.0,
         "truth_violations": 0.0,
         "deadlocks": 0.0,
-        "latency_ms": 1.17
+        "latency_ms": 0.23
       },
       "baseline": {
         "score": 48.5,
@@ -179,18 +179,18 @@
         "policy_violations": 0.0,
         "truth_violations": 0.0,
         "deadlocks": 21.0,
-        "latency_ms": 0.03
+        "latency_ms": 0.01
       }
     },
     "held_out_mean_score": {
-      "fairdeal": 49.2,
+      "fairdeal": 47.9,
       "baseline": 44.5
     },
     "all_seeds_mean_score": {
-      "fairdeal": 49.9,
+      "fairdeal": 48.5,
       "baseline": 45.4
     },
     "violations_all_seeds": 0,
-    "deadlocks_all_seeds": 4
+    "deadlocks_all_seeds": 2
   }
 }

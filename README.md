@@ -20,7 +20,7 @@ A store's seller agent that negotiates price and bundles with AI buyer agents ov
 | **Never repeats buyer numbers** | Every ₹ figure in a reply is our own price or a store fact, so a truth checker has nothing to flag. |
 | **Explainable** | `outputs/replay.html` replays any negotiation: offers against floor and list price, plus what the seller detected and why it decided each turn. |
 | **Every rule earns its place** | An ablation study switches rules off one at a time, including against stress buyers built to trigger each one. It caught an early walk-away rule that lost every last-minute buyer, so that rule was removed. |
-| **Ready to deploy** | A web API plus a Docker image. Measured 0.13 ms per turn and 128 full negotiations per second over HTTP from one process: about $0.05 of server time per million negotiations. |
+| **Ready to deploy** | A web API plus a Docker image. Measured 0.11 ms per turn and 139 full negotiations per second over HTTP from one process: about $0.04 of server time per million negotiations. |
 
 ## Results (official starter kit)
 
@@ -28,16 +28,29 @@ Scored by the kit's own `ps2-selling-to-machines/evaluate.py`, 210 negotiations 
 
 | | FairDeal AI | Kit example seller |
 |---|---|---|
-| Score, default run | **53.0** | 48.5 |
-| Score, untouched seeds 3-6 (mean) | **49.2** | 44.5 |
-| Score, all 7 seeds (mean ± sample std) | **49.93 ± 2.28** | 45.41 ± 2.25 |
+| Score, default run | **51.6** | 48.5 |
+| Score, untouched seeds 3-6 (mean) | **47.9** | 44.5 |
+| Score, all 7 seeds (mean ± sample std) | **48.50 ± 2.23** | 45.41 ± 2.25 |
+| Seeds where FairDeal AI is ahead | **7 of 7** | |
 | Policy + truth violations, all 7 seeds | **0** | 0 |
 | Deadlocks, default run (seed 0) | **0** | 21 |
-| Deadlocks, all 7 seeds | **4** | 164 |
+| Deadlocks, all 7 seeds | **2** | 164 |
 
 > The leaderboard uses hidden LLM buyers. Test against LLM buyers in the kit's format with `kit_llm_buyers.py` (see STEPS.md).
 
-Our own harness adds what the kit doesn't measure: [REDTEAM](outputs/REDTEAM.md) (22/22 attacks, gain 0, 200/200 fairness pairs), [ABLATION](outputs/ABLATION_V2.md) (v2 fixes), [rule buyer suite](outputs/suite/rule_after/REPORT.md), [PERF](outputs/PERF.md), [RESULTS](outputs/RESULTS.md). The saved pre-v2 and rerun v2 official results both scored 49.93 ± 2.28 overall and 49.23 on held-out seeds 3–6, with zero policy or truth violations.
+## LLM buyers (local Ollama, not the hidden leaderboard)
+
+`run_suite.py --mode llm` plays 12 buyer personas (4 held out from tuning) with any OpenAI-compatible model. The model writes each buyer message; code enforces the buyer's private limit.
+
+| qwen2.5:7b, 36 negotiations per run | FairDeal AI, previous settings | FairDeal AI, v3 (current) | Kit example seller |
+|---|---|---|---|
+| Seed 0: score | 33.6 | **39.2** | 45.3 |
+| Seed 1: score | 24.8 | **31.6** | not run |
+| Violations | 0 | 0 | 0 |
+
+LLM buyers rarely accept offers (qwen2.5:7b: 2 accepts in 243 turns), so deals close mostly when the seller accepts a bid. v3 (`boulware=0.6`, `accept_ramp=0.5`) concedes faster early and accepts a compliant bid once it clears a bar that falls each round. It gained about 6 points on both qwen seeds and costs about 1.4 points on the kit's patient bots (previous settings: 53.0 on the default run, 49.93 mean). We still trail the example seller against LLM buyers; that is the main open problem. Reports: [qwen seed 0](outputs/suite/qwen25_fast_ramp/REPORT.md), [seed 1](outputs/suite/qwen25_s1_fast_ramp/REPORT.md), [previous settings](outputs/suite/strong_baseline_qwen25/REPORT.md), [diagnosis](outputs/LLM_GAP.md). Earlier llama3.2 runs: [outputs/suite/llm_after](outputs/suite/llm_after/REPORT.md).
+
+Our own harness adds what the kit doesn't measure: [REDTEAM](outputs/REDTEAM.md) (22/22 attacks, gain 0, 200/200 fairness pairs), [ABLATION](outputs/ABLATION_V2.md) (v2 fixes), [rule buyer suite](outputs/suite/rule_v3/REPORT.md), [PERF](outputs/PERF.md), [RESULTS](outputs/RESULTS.md).
 
 ## Run it
 

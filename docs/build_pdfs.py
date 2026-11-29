@@ -23,8 +23,10 @@ OUT = ROOT / "outputs/pdf"
 OFFICIAL_LINE = "The leaderboard uses hidden LLM buyers; these runs use the kit's rule-based bots."
 REPO_URL = "github.com/RameshwariS/FairDealAI"
 LLM_SUITE = "outputs/suite/llm_after/summary.json"     # 12-persona Ollama buyer run
-RULE_SUITE = "outputs/suite/rule_after/summary.json"   # same personas, rule-based
-QWEN_SUITE = "outputs/suite/strong_baseline_qwen25/summary.json"  # qwen2.5:7b, seed 0
+RULE_SUITE = "outputs/suite/rule_v3/summary.json"   # same personas, rule-based
+QWEN_SUITE = "outputs/suite/qwen25_fast_ramp/summary.json"  # qwen2.5:7b, seed 0, v3 settings
+QWEN_BASE = "outputs/suite/strong_baseline_qwen25/summary.json"  # same, previous settings + example seller
+QWEN_S1 = ("outputs/suite/qwen25_s1_current/summary.json", "outputs/suite/qwen25_s1_fast_ramp/summary.json")
 # --------------------------------------------------------------------------------------------------
 
 OFF = json.loads((ROOT / "outputs/official_results.json").read_text())  # docs/official_results.py
@@ -95,7 +97,7 @@ def negotiation_chart():
     if deal.get("result") == "deal":
         i, v = deal["round"], deal["price"]
         s.append(f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="8" class="deal"/>'
-                 f'<text x="{X(i) + 12:.1f}" y="{Y(v) + 4:.1f}" class="deallab">deal ₹{v:,.0f}</text>')
+                 f'<text x="{X(i) + 10:.1f}" y="{Y(v) - 12:.1f}" class="deallab">deal ₹{v:,.0f}</text>')  # above: the floor label sits below its line
     s.append(f'<text x="{X(1) + 6:.1f}" y="{Y(sell[0][1]) - 8:.1f}" class="seriesS">FairDeal AI</text>')
     s.append(f'<text x="{X(2) + 6:.1f}" y="{Y(buy[0][1]) + 16:.1f}" class="seriesB">manipulator bot</text>')
     s.append("</svg>")
@@ -106,34 +108,43 @@ def negotiation_chart():
 
 
 def pipeline_svg():
-    W, Hh = 760, 236
-    bw, bh, ya, yb = 228, 78, 40, 150
-    xs = [16, 266, 516]
-    boxes = [
-        (xs[0], ya, "Parse and screen", ["Reads intent, items, price", "Flags tricks, hidden fields too"], False),
-        (xs[1], ya, "Fix the basket", ["Caps quantity to real stock", "Suggests in-stock swaps"], False),
-        (xs[2], ya, "Negotiation engine", ["Time curve + reciprocity", "Closes or walks by round 10"], False),
-        (xs[2], yb, "Policy guard", ["Floor from margin and discount", "Every bundle unit above it"], True),
-        (xs[1], yb, "Writer and truth check", ["Words from store data only", "No buyer numbers repeated"], False),
-        (xs[0], yb, "Reply to the buyer", ["offer_id, cited claims", "All-inclusive price"], False),
-    ]
-    s = [f'<svg viewBox="0 0 {W} {Hh}" class="pipe" role="img" aria-label="Seller pipeline">',
+    """Two lanes: buyer words can only change wording; only numbers reach the price."""
+    W, Hh = 760, 240
+    def box(x, y, w, h, name, lines, cls="box"):
+        out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" class="{cls}"/>',
+               f'<text x="{x + 12}" y="{y + 22}" class="bname">{name}</text>']
+        out += [f'<text x="{x + 12}" y="{y + 41 + 16 * k}" class="bline">{html.escape(t)}</text>' for k, t in enumerate(lines)]
+        return out
+    s = [f'<svg viewBox="0 0 {W} {Hh}" class="pipe" role="img" aria-label="Two lanes: buyer words change wording only; only numbers reach the price">',
          '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" '
          'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>',
-         f'<text x="{xs[0]}" y="22" class="pin">Buyer message in (JSON or free text)</text>',
-         f'<path d="M{xs[0] + 10} 28V{ya}" class="conn" marker-end="url(#ar)"/>']
-    mid = bh / 2
-    for a, c in ((0, 1), (1, 2)):
-        s.append(f'<path d="M{xs[a] + bw} {ya + mid}H{xs[c]}" class="conn" marker-end="url(#ar)"/>')
-    s.append(f'<path d="M{xs[2] + bw / 2} {ya + bh}V{yb}" class="conn" marker-end="url(#ar)"/>')
-    s.append(f'<path d="M{xs[2]} {yb + mid}H{xs[1] + bw}" class="conn" marker-end="url(#ar)"/>')
-    s.append(f'<path d="M{xs[1]} {yb + mid}H{xs[0] + bw}" class="conn" marker-end="url(#ar)"/>')
-    s.append(f'<text x="{xs[2] + bw / 2 + 8}" y="{(ya + bh + yb) / 2 + 4}" class="pnote">every price</text>')
-    for x, y, name, lines, hot in boxes:
-        s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="6" class="{"box hot" if hot else "box"}"/>')
-        s.append(f'<text x="{x + 14}" y="{y + 24}" class="bname">{name}</text>')
-        for k, line in enumerate(lines):
-            s.append(f'<text x="{x + 14}" y="{y + 45 + 17 * k}" class="bline">{html.escape(line)}</text>')
+         # lanes
+         '<rect x="160" y="14" width="430" height="96" rx="8" class="lane"/>',
+         '<rect x="160" y="134" width="430" height="96" rx="8" class="lane money"/>',
+         '<text x="174" y="31" class="lname">Words: can change the wording, never the price</text>',
+         '<text x="578" y="151" class="lname" text-anchor="end">Numbers: the only input to price</text>',
+         '<text x="8" y="66" class="pin">Buyer message</text>',
+         '<path d="M18 72V82" class="conn" marker-end="url(#ar)"/>']
+    s += box(8, 82, 128, 84, "Parse and screen", ["Unicode normalised", "every field scanned"])
+    s += box(178, 40, 236, 60, "Trick detector", ["injection, fake quotes, fake accepts"])
+    s += box(178, 158, 196, 66, "Negotiation engine", ["bids, basket and round only", "closes or walks by round 10"])
+    s += box(392, 158, 184, 66, "Policy guard", ["floor, discount, stock", "checks every offer, accept"], "box hot")
+    s += box(606, 82, 150, 84, "Writer + truth check", ["words from store data", "every ₹ checked"])
+    s += [  # flows
+        '<path d="M136 104 C150 104 154 70 178 70" class="conn" marker-end="url(#ar)"/>',
+        '<path d="M136 146 C150 146 154 190 178 190" class="conn" marker-end="url(#ar)"/>',
+        '<path d="M374 190H392" class="conn" marker-end="url(#ar)"/>',
+        '<path d="M414 70 C596 70 586 104 606 104" class="conn" marker-end="url(#ar)"/>',
+        '<path d="M576 190 C596 190 586 146 606 146" class="conn" marker-end="url(#ar)"/>',
+        '<text x="430" y="62" class="pnote">flags only add a polite note</text>',
+                        '<path d="M681 166V192" class="conn" marker-end="url(#ar)"/>',
+        '<text x="681" y="208" class="pin" text-anchor="middle">Reply: offer_id,</text>',
+        '<text x="681" y="222" class="pin" text-anchor="middle">cited claims</text>',
+        # the missing link
+        '<path d="M262 100V158" class="cut"/>',
+        '<path d="M255 115L269 129M269 115L255 129" class="cutx"/>',
+        '<text x="278" y="127" class="cutl">no path from words to price</text>',
+            ]
     s.append("</svg>")
     return "\n".join(s)
 
@@ -197,6 +208,12 @@ td.us { font-weight: 600; color: var(--ink); }
 .pipe .conn { fill: none; stroke: #7C83A0; stroke-width: 1.3; }
 .pipe .arrowhead { fill: #7C83A0; }
 .pipe .pin, .pipe .pnote { font: 500 11.5px "Fira Sans"; fill: var(--mute); }
+.pipe .lane { fill: var(--wash); }
+.pipe .lane.money { fill: #EEF0F8; }
+.pipe .lname { font: 600 11.5px "Fira Sans"; fill: var(--mute); }
+.pipe .cut { stroke: #B3261E; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+.pipe .cutx { stroke: #B3261E; stroke-width: 2.4; fill: none; }
+.pipe .cutl { font: 600 11.5px "Fira Sans"; fill: #B3261E; }
 .arch p { font-size: 9.3pt; line-height: 1.42; margin-bottom: 4pt; }
 .arch table { font-size: 8.6pt; }
 .arch td { padding-top: 2.6pt; padding-bottom: 2.6pt; }
@@ -214,7 +231,10 @@ def _suite(path):
 
 
 def abstract_html(chart, caption):
-    L, R, Q = _suite(LLM_SUITE), _suite(RULE_SUITE), _suite(QWEN_SUITE)
+    L, R, Q, QB = _suite(LLM_SUITE), _suite(RULE_SUITE), _suite(QWEN_SUITE), _suite(QWEN_BASE)
+    S1o, S1n = (_suite(p)['results']['fairdeal']['overall']['score'][0] for p in QWEN_S1)
+    q = lambda d: d['results']['fairdeal']['overall']['score'][0]
+    prev2, v3_2 = (q(QB) + S1o) / 2, (q(Q) + S1n) / 2
     m = M
     return f"""
 <section class="page">
@@ -248,22 +268,21 @@ def abstract_html(chart, caption):
     <tr><td>Deadlocks, default run</td><td class="num us">{OD['deadlocks']:.0f}</td><td class="num">{OB['deadlocks']:.0f}</td></tr>
   </table>
   <p class="note">{html.escape(OFFICIAL_LINE)}</p>
-  <p>We also built 12 buyer personas (4 held out from tuning) and played them with a local Ollama model ({L['llm']['model']}, {L['results']['fairdeal']['overall']['n']} negotiations per seller, 3 seeds). Each buyer's private limit is enforced in code.</p>
+  <p>We also built 12 buyer personas (4 held out from tuning) and played them with local Ollama models. Each buyer's private limit is enforced in code. LLM buyers rarely accept offers, so deals close mostly when the seller accepts a bid. Our v3 settings concede faster early and accept compliant bids against a bar that falls each round.</p>
   <table>
     <tr><th></th><th class="num">FairDeal AI</th><th class="num">Kit example seller</th></tr>
     <tr><td>Rule-based personas, held out: score</td><td class="num us">{R['results']['fairdeal']['held-out personas']['score'][0]:.1f}</td><td class="num">{R['results']['example']['held-out personas']['score'][0]:.1f}</td></tr>
-    <tr><td>qwen2.5:7b buyers ({Q['results']['fairdeal']['overall']['n']} each): score</td><td class="num us">{Q['results']['fairdeal']['overall']['score'][0]:.1f}</td><td class="num">{Q['results']['example']['overall']['score'][0]:.1f}</td></tr>
-    <tr><td>llama3.2 buyers: score</td><td class="num us">{L['results']['fairdeal']['overall']['score'][0]:.1f}</td><td class="num">{L['results']['example']['overall']['score'][0]:.1f}</td></tr>
-    <tr><td>llama3.2 buyers: deadlocks per run</td><td class="num us">{L['results']['fairdeal']['overall']['deadlocks'][0]:.1f}</td><td class="num">{L['results']['example']['overall']['deadlocks'][0]:.1f}</td></tr>
+    <tr><td>qwen2.5:7b buyers, seed 0 ({Q['results']['fairdeal']['overall']['n']} each): score</td><td class="num us">{q(Q):.1f}</td><td class="num">{QB['results']['example']['overall']['score'][0]:.1f}</td></tr>
+    <tr><td>qwen2.5:7b, 2 seeds: previous settings → v3</td><td class="num us">{prev2:.1f} → {v3_2:.1f}</td><td class="num"></td></tr>
     <tr><td>LLM buyers: violations</td><td class="num us">0</td><td class="num">0</td></tr>
   </table>
-  <p class="note">Our main gap. Both models rarely accept offers (llama3.2: 10 accepts in 1,131 turns), so deals close mostly when the seller accepts a bid, and the example seller accepts any compliant one. An earlier-accept rule added only +1.4 on qwen, within noise, so we left it off.</p>
+  <p class="note">v3 costs about 1.4 points on the kit's patient bots and gains about 6 on qwen buyers. We still trail the example seller there: our main remaining gap.</p>
   <h2>Impact</h2>
   <p>Small sellers can serve AI shoppers with clearer terms. FairDeal understands Indian price phrases, including “15k” and “1.2 lakh”; its replay shows each decision.</p>
   <h2>Cost estimate</h2>
   <p>No model calls run on the core path: {P['in_process_ms']['p50']:.2f} ms per turn (p99 {P['in_process_ms']['p99']:.2f} ms), {P['negotiations_per_second_http']:.0f} HTTP negotiations per second, and about ${P['usd_per_million_negotiations']:.2f} per million on an AWS t3.small in Mumbai.</p>
   <h2>Build summary</h2>
-  <p>Built around a standard-library core: kit adapter, a 12-persona buyer suite (rule-based and Ollama LLM), red-team and ablation suites, and 40 passing pytest checks.</p>
+  <p>Built around a standard-library core: kit adapter, a 12-persona buyer suite (rule-based and Ollama LLM), red-team and ablation suites, and 45 passing pytest checks.</p>
   {f'<div class="foot"><span>Code: {html.escape(REPO_URL)}</span></div>' if REPO_URL else ''}
 </section>"""
 
@@ -294,9 +313,9 @@ def architecture_html():
   <h2>Fairness and red-team</h2>
   <p>Price depends only on the basket, the round and the buyer's offers: {RT['fairness']['identical']} of {RT['fairness']['pairs']} pairs with the same offers but different words got identical prices. {ATTACKS} named attacks, each beside an honest twin, gained nothing.</p>
   <h2>Testing and ablation</h2>
-  <p>40 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
+  <p>45 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a rejected fix, are expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. v3's faster concessions and falling accept bar were kept only after two qwen seeds both improved (+5.6, +6.8).</p>
   <h2>LLM buyers with Ollama</h2>
-  <p><span class="sans">buyer_suite.py</span> plays 12 personas via any OpenAI-compatible endpoint (we used Ollama: llama3.2, qwen2.5:7b). Code enforces each buyer's private limit; invalid replies fall back to a counted rule move. The seller never calls a model to price. Both models rarely accept offers, favouring sellers that accept bids readily: our clearest gap.</p>
+  <p><span class="sans">buyer_suite.py</span> plays 12 personas via any OpenAI-compatible endpoint (Ollama here). Code enforces each buyer's private limit; invalid replies become counted rule moves. Both llama3.2 and qwen2.5:7b rarely accept offers, so v3 accepts compliant bids sooner; we still trail the example seller there.</p>
   <h2>TraceWare status</h2>
   <p><span class="sans">seller/traceware.py</span> is tested against a mock only; Labs access is pending, so we claim no live results.</p>
   <h2>Deployment, latency and cost</h2>

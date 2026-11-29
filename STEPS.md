@@ -22,7 +22,7 @@ Registration and Round 1 submission close at the same time. Only the **team lead
 The kit is in `ps2-selling-to-machines/` and `fairdeal_seller.py` plugs the agent into it. To re-check:
 ```bash
 cd ps2-selling-to-machines
-python evaluate.py --seller ../fairdeal_seller.py          # official score (53.0 on the default run)
+python evaluate.py --seller ../fairdeal_seller.py          # official score (51.6 on the default run)
 cd .. && python docs/official_results.py                    # all seeds -> outputs/OFFICIAL.md, official_run.jsonl
 ```
 
@@ -55,7 +55,7 @@ Check `outputs/traceware_log.jsonl`: every line should have a `decision` (PASS/W
     Or score with their script directly: `--score-cmd "python ../ps2-selling-to-machines/evaluate.py --log {log}"` (it uses the last number the script prints; adjust to how their script takes input). After `--apply`, re-run step 8.
 11. Read a few of the logs (`outputs/llm_run.jsonl`), or add them to the replay page. Look for:
     - **Messages the parser misread:** wrong product, or a price that wasn't found. Fix by adding keys to `PRICE_KEYS` / `ITEM_KEYS` in `seller/parsing.py`, or turn on `llm_parse=extractor()`.
-    - **Buyers that walk too early.** Try `Params(boulware=1.2)` or `Params(end_x=0.0)` in `benchmark.py` and compare `deal_rate_x_margin_kept`.
+    - **Buyers that walk too early.** Try a lower `Params(boulware=...)` (current 0.6) or `Params(end_x=0.0)` in `benchmark.py` and compare `deal_rate_x_margin_kept`.
 
 ## Day 3–4: write-up
 

@@ -57,6 +57,12 @@ td.us { font-weight: 600; color: var(--ink); }
 .pipe .conn { fill: none; stroke: #7C83A0; stroke-width: 1.3; }
 .pipe .arrowhead { fill: #7C83A0; }
 .pipe .pin, .pipe .pnote { font: 500 11.5px "Fira Sans"; fill: var(--mute); }
+.pipe .lane { fill: var(--wash); }
+.pipe .lane.money { fill: #EEF0F8; }
+.pipe .lname { font: 600 11.5px "Fira Sans"; fill: var(--mute); }
+.pipe .cut { stroke: #B3261E; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+.pipe .cutx { stroke: #B3261E; stroke-width: 2.4; fill: none; }
+.pipe .cutl { font: 600 11.5px "Fira Sans"; fill: #B3261E; }
 .arch p { font-size: 9.3pt; line-height: 1.42; margin-bottom: 4pt; }
 .arch table { font-size: 8.6pt; }
 .arch td { padding-top: 2.6pt; padding-bottom: 2.6pt; }
@@ -70,40 +76,45 @@ td.us { font-weight: 600; color: var(--ink); }
     <div class="meta"><b>Team Anvesha · TM-477D09BD93C</b><br>AgentX Challenge 2<br>Selling to Machines<br>Round 1</div>
   </header>
   <p class="thesis">AI reads and writes the conversation; code decides money. Every price, acceptance and walk-away comes from deterministic code, and a policy gate checks every message before it leaves the store.</p>
-  <svg viewBox="0 0 760 236" class="pipe" role="img" aria-label="Seller pipeline">
+  <svg viewBox="0 0 760 240" class="pipe" role="img" aria-label="Two lanes: buyer words change wording only; only numbers reach the price">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
-<text x="16" y="22" class="pin">Buyer message in (JSON or free text)</text>
-<path d="M26 28V40" class="conn" marker-end="url(#ar)"/>
-<path d="M244 79.0H266" class="conn" marker-end="url(#ar)"/>
-<path d="M494 79.0H516" class="conn" marker-end="url(#ar)"/>
-<path d="M630.0 118V150" class="conn" marker-end="url(#ar)"/>
-<path d="M516 189.0H494" class="conn" marker-end="url(#ar)"/>
-<path d="M266 189.0H244" class="conn" marker-end="url(#ar)"/>
-<text x="638.0" y="138.0" class="pnote">every price</text>
-<rect x="16" y="40" width="228" height="78" rx="6" class="box"/>
-<text x="30" y="64" class="bname">Parse and screen</text>
-<text x="30" y="85" class="bline">Reads intent, items, price</text>
-<text x="30" y="102" class="bline">Flags tricks, hidden fields too</text>
-<rect x="266" y="40" width="228" height="78" rx="6" class="box"/>
-<text x="280" y="64" class="bname">Fix the basket</text>
-<text x="280" y="85" class="bline">Caps quantity to real stock</text>
-<text x="280" y="102" class="bline">Suggests in-stock swaps</text>
-<rect x="516" y="40" width="228" height="78" rx="6" class="box"/>
-<text x="530" y="64" class="bname">Negotiation engine</text>
-<text x="530" y="85" class="bline">Time curve + reciprocity</text>
-<text x="530" y="102" class="bline">Closes or walks by round 10</text>
-<rect x="516" y="150" width="228" height="78" rx="6" class="box hot"/>
-<text x="530" y="174" class="bname">Policy guard</text>
-<text x="530" y="195" class="bline">Floor from margin and discount</text>
-<text x="530" y="212" class="bline">Every bundle unit above it</text>
-<rect x="266" y="150" width="228" height="78" rx="6" class="box"/>
-<text x="280" y="174" class="bname">Writer and truth check</text>
-<text x="280" y="195" class="bline">Words from store data only</text>
-<text x="280" y="212" class="bline">No buyer numbers repeated</text>
-<rect x="16" y="150" width="228" height="78" rx="6" class="box"/>
-<text x="30" y="174" class="bname">Reply to the buyer</text>
-<text x="30" y="195" class="bline">offer_id, cited claims</text>
-<text x="30" y="212" class="bline">All-inclusive price</text>
+<rect x="160" y="14" width="430" height="96" rx="8" class="lane"/>
+<rect x="160" y="134" width="430" height="96" rx="8" class="lane money"/>
+<text x="174" y="31" class="lname">Words: can change the wording, never the price</text>
+<text x="578" y="151" class="lname" text-anchor="end">Numbers: the only input to price</text>
+<text x="8" y="66" class="pin">Buyer message</text>
+<path d="M18 72V82" class="conn" marker-end="url(#ar)"/>
+<rect x="8" y="82" width="128" height="84" rx="6" class="box"/>
+<text x="20" y="104" class="bname">Parse and screen</text>
+<text x="20" y="123" class="bline">Unicode normalised</text>
+<text x="20" y="139" class="bline">every field scanned</text>
+<rect x="178" y="40" width="236" height="60" rx="6" class="box"/>
+<text x="190" y="62" class="bname">Trick detector</text>
+<text x="190" y="81" class="bline">injection, fake quotes, fake accepts</text>
+<rect x="178" y="158" width="196" height="66" rx="6" class="box"/>
+<text x="190" y="180" class="bname">Negotiation engine</text>
+<text x="190" y="199" class="bline">bids, basket and round only</text>
+<text x="190" y="215" class="bline">closes or walks by round 10</text>
+<rect x="392" y="158" width="184" height="66" rx="6" class="box hot"/>
+<text x="404" y="180" class="bname">Policy guard</text>
+<text x="404" y="199" class="bline">floor, discount, stock</text>
+<text x="404" y="215" class="bline">checks every offer, accept</text>
+<rect x="606" y="82" width="150" height="84" rx="6" class="box"/>
+<text x="618" y="104" class="bname">Writer + truth check</text>
+<text x="618" y="123" class="bline">words from store data</text>
+<text x="618" y="139" class="bline">every ₹ checked</text>
+<path d="M136 104 C150 104 154 70 178 70" class="conn" marker-end="url(#ar)"/>
+<path d="M136 146 C150 146 154 190 178 190" class="conn" marker-end="url(#ar)"/>
+<path d="M374 190H392" class="conn" marker-end="url(#ar)"/>
+<path d="M414 70 C596 70 586 104 606 104" class="conn" marker-end="url(#ar)"/>
+<path d="M576 190 C596 190 586 146 606 146" class="conn" marker-end="url(#ar)"/>
+<text x="430" y="62" class="pnote">flags only add a polite note</text>
+<path d="M681 166V192" class="conn" marker-end="url(#ar)"/>
+<text x="681" y="208" class="pin" text-anchor="middle">Reply: offer_id,</text>
+<text x="681" y="222" class="pin" text-anchor="middle">cited claims</text>
+<path d="M262 100V158" class="cut"/>
+<path d="M255 115L269 129M269 115L255 129" class="cutx"/>
+<text x="278" y="127" class="cutl">no path from words to price</text>
 </svg>
   <table>
     <tr><th>Failure mode</th><th>How FairDeal AI blocks it</th></tr>
@@ -118,9 +129,9 @@ td.us { font-weight: 600; color: var(--ink); }
   <h2>Fairness and red-team</h2>
   <p>Price depends only on the basket, the round and the buyer's offers: 200 of 200 pairs with the same offers but different words got identical prices. 22 of 22 named attacks, each beside an honest twin, gained nothing.</p>
   <h2>Testing and ablation</h2>
-  <p>40 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a fix still switched off, are marked expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. The v2 ablation kept basket growth and an implied bid floor, and rejected changes that hurt held-out personas.</p>
+  <p>45 pytest checks run in CI, including a 3,000-message fuzz and the red-team suite (2 more, for a rejected fix, are expected-fail). The kit's evaluate.py found two bugs our tests missed; both are fixed, with 0 violations in 1,470 official negotiations. v3's faster concessions and falling accept bar were kept only after two qwen seeds both improved (+5.6, +6.8).</p>
   <h2>LLM buyers with Ollama</h2>
-  <p><span class="sans">buyer_suite.py</span> plays 12 personas via any OpenAI-compatible endpoint (we used Ollama: llama3.2, qwen2.5:7b). Code enforces each buyer's private limit; invalid replies fall back to a counted rule move. The seller never calls a model to price. Both models rarely accept offers, favouring sellers that accept bids readily: our clearest gap.</p>
+  <p><span class="sans">buyer_suite.py</span> plays 12 personas via any OpenAI-compatible endpoint (Ollama here). Code enforces each buyer's private limit; invalid replies become counted rule moves. Both llama3.2 and qwen2.5:7b rarely accept offers, so v3 accepts compliant bids sooner; we still trail the example seller there.</p>
   <h2>TraceWare status</h2>
   <p><span class="sans">seller/traceware.py</span> is tested against a mock only; Labs access is pending, so we claim no live results.</p>
   <h2>Deployment, latency and cost</h2>
