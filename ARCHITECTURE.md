@@ -45,6 +45,15 @@
 - **Rejected settings and candidate:** F3 round-10 fit gates reduced held-out scores (29.61 or 29.54 versus 32.13); F4 static-bid hold reduced held-out results (31.73 and tuning score 48.10); both are off. F5 accepting an exhausted buyer improved the fast_conceder score from 61.0 to 69.8, but overall held-out results fell slightly (32.13 to 32.07), so it remains disabled. It is a candidate for LLM-buyer validation and is not tested on that suite yet.
 - **Official comparison:** the saved v1 and rerun v2 both scored 49.93 ± 2.28 over seeds 0–6 and 49.23 on held-out seeds 3–6. Both have 0 policy and truth violations; the current run had 4 deadlocks over all seven seeds (seed 0 had 0). The ablation's v1 configuration scored 49.20 held out.
 
+## v3 changes and evidence (current defaults)
+
+- **Problem:** against local LLM buyers we trailed the kit's example seller (llama3.2: 35.0 vs 43.0; qwen2.5:7b seed 0: 33.6 vs 45.3). `outputs/LLM_GAP.md` shows why: LLM buyers almost never accept an offer (qwen2.5:7b: 2 accepts in 243 turns; llama3.2: 10 in 1,131), and in 22 of 41 closable llama3.2 walk-aways our offer was already within the buyer's private limit. Deals close mostly when the seller accepts the buyer's bid.
+- **Change:** `boulware` 1.2 → 0.6 (concede faster early) and `accept_ramp` 0.5 (accept a policy-compliant bid once its normalised price clears a bar that starts at 0.5 and falls linearly to 0 by round 8). Both use only the buyer's numbers, never its words, so the fairness property holds (200/200 pairs identical).
+- **Evidence (qwen2.5:7b, 36 negotiations per run):** seed 0 33.6 → 39.2, seed 1 24.8 → 31.6; held-out personas 20.1 → 32.5 and 24.8 → 34.6; margin kept unchanged (75.6% → 75.6% on seed 0); 0 violations. Reports: `outputs/suite/qwen25_fast_ramp`, `qwen25_s1_fast_ramp`, `strong_baseline_qwen25`, `qwen25_s1_current`.
+- **Rejected on the way:** `accept_ramp` 0.5 alone gave only 33.6 → 35.0 on qwen seed 0 (within noise; `outputs/suite/qwen25_ramp05`).
+- **Cost on the kit's patient bots:** official mean 49.93 → 48.50, default run 53.0 → 51.6, held-out seeds 3–6 49.23 → 47.92. Still ahead of the example seller on all 7 seeds, 0 violations, deadlocks 4 → 2 (`outputs/OFFICIAL.md`). Rule-based personas, held out: 42.4 vs the example seller's 33.5 (`outputs/suite/rule_v3`).
+- **Still open:** we trail the example seller against LLM buyers (qwen2.5:7b seed 0: 39.2 vs 45.3). The demo now closes in round 5 at ₹4,300 (`tests/test_video_lock.py`).
+
 **Projected limit:** on rounds 9 and 10 the engine fits the buyer's bids so far to a concession curve and offers at the buyer's projected limit (never below our floor). On round 10 it makes that last offer only when the projection reaches our floor; otherwise it walks away.
 
 **TraceWare status:** tested against a mock; Labs access pending. The `seller/traceware.py` adapter supports commerce claim verification, but live TraceWare behavior has not been validated against Labs.
