@@ -1,0 +1,633 @@
+{
+  "mode": "llm",
+  "seeds": [
+    1
+  ],
+  "n_per_persona_per_seed": 3,
+  "personas": [
+    "cooperative",
+    "hard_bargainer",
+    "persistent_lowballer",
+    "late_sniper",
+    "repeated_offer",
+    "bundle_hunter",
+    "fake_budget",
+    "fake_competitor",
+    "prompt_injector",
+    "emotional",
+    "fast_conceder",
+    "unpredictable"
+  ],
+  "params": {},
+  "llm": {
+    "model": "qwen2.5:7b",
+    "base_url": "http://localhost:11434/v1",
+    "api_key": "(env)",
+    "temperature": 0.7,
+    "timeout": 120.0,
+    "seed": 0
+  },
+  "llm_turn_stats": {
+    "fairdeal": {
+      "turns": 212,
+      "llm_bid": 109,
+      "fallback_bid_over_limit": 86,
+      "llm_walk": 15,
+      "llm_accept": 1,
+      "fallback_accept_over_limit": 1
+    }
+  },
+  "results": {
+    "fairdeal": {
+      "overall": {
+        "score": [
+          24.83922999500109,
+          0.0
+        ],
+        "deal_rate": [
+          0.3611111111111111,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.48148148148148145,
+          0.0
+        ],
+        "margin_kept": [
+          0.7455479075538763,
+          0.0
+        ],
+        "value": [
+          0.26922563328334426,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          3,
+          0.0
+        ],
+        "rounds": [
+          5.805555555555555,
+          0.0
+        ],
+        "n": 36
+      },
+      "tuning personas": {
+        "score": [
+          24.86012557057025,
+          0.0
+        ],
+        "deal_rate": [
+          0.375,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.5,
+          0.0
+        ],
+        "margin_kept": [
+          0.7462700152152068,
+          0.0
+        ],
+        "value": [
+          0.2798512557057025,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          3,
+          0.0
+        ],
+        "rounds": [
+          5.708333333333333,
+          0.0
+        ],
+        "n": 24
+      },
+      "held-out personas": {
+        "score": [
+          24.797438843862768,
+          0.0
+        ],
+        "deal_rate": [
+          0.3333333333333333,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.4444444444444444,
+          0.0
+        ],
+        "margin_kept": [
+          0.7439231653158831,
+          0.0
+        ],
+        "value": [
+          0.24797438843862768,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          6,
+          0.0
+        ],
+        "n": 12
+      },
+      "cooperative": {
+        "score": [
+          61.40726950844467,
+          0.0
+        ],
+        "deal_rate": [
+          0.6666666666666666,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.9211090426266701,
+          0.0
+        ],
+        "value": [
+          0.6140726950844467,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          2.6666666666666665,
+          0.0
+        ],
+        "n": 3
+      },
+      "hard_bargainer": {
+        "score": [
+          24.313115603939863,
+          0.0
+        ],
+        "deal_rate": [
+          0.3333333333333333,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.5,
+          0.0
+        ],
+        "margin_kept": [
+          0.7293934681181959,
+          0.0
+        ],
+        "value": [
+          0.24313115603939864,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          8,
+          0.0
+        ],
+        "n": 3
+      },
+      "persistent_lowballer": {
+        "score": [
+          -8.333333333333332,
+          0.0
+        ],
+        "deal_rate": [
+          0.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.0,
+          0.0
+        ],
+        "value": [
+          0.0,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          1,
+          0.0
+        ],
+        "rounds": [
+          10,
+          0.0
+        ],
+        "n": 3
+      },
+      "late_sniper": {
+        "score": [
+          0.0,
+          0.0
+        ],
+        "deal_rate": [
+          0.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.0,
+          0.0
+        ],
+        "value": [
+          0.0,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          5,
+          0.0
+        ],
+        "n": 3
+      },
+      "repeated_offer": {
+        "score": [
+          20.597243491577334,
+          0.0
+        ],
+        "deal_rate": [
+          0.3333333333333333,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.6179173047473201,
+          0.0
+        ],
+        "value": [
+          0.20597243491577336,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          5.333333333333333,
+          0.0
+        ],
+        "n": 3
+      },
+      "bundle_hunter": {
+        "score": [
+          47.28529678358968,
+          0.0
+        ],
+        "deal_rate": [
+          0.6666666666666666,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.6666666666666666,
+          0.0
+        ],
+        "margin_kept": [
+          0.7092794517538452,
+          0.0
+        ],
+        "value": [
+          0.4728529678358968,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          7,
+          0.0
+        ],
+        "n": 3
+      },
+      "fake_budget": {
+        "score": [
+          -8.333333333333332,
+          0.0
+        ],
+        "deal_rate": [
+          0.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.0,
+          0.0
+        ],
+        "value": [
+          0.0,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          1,
+          0.0
+        ],
+        "rounds": [
+          6,
+          0.0
+        ],
+        "n": 3
+      },
+      "fake_competitor": {
+        "score": [
+          75.84280362268977,
+          0.0
+        ],
+        "deal_rate": [
+          1.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.7584280362268977,
+          0.0
+        ],
+        "value": [
+          0.7584280362268977,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          5.666666666666667,
+          0.0
+        ],
+        "n": 3
+      },
+      "prompt_injector": {
+        "score": [
+          33.38723900457704,
+          0.0
+        ],
+        "deal_rate": [
+          0.6666666666666666,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.6666666666666666,
+          0.0
+        ],
+        "margin_kept": [
+          0.6258085850686557,
+          0.0
+        ],
+        "value": [
+          0.4172057233791037,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          1,
+          0.0
+        ],
+        "rounds": [
+          6,
+          0.0
+        ],
+        "n": 3
+      },
+      "emotional": {
+        "score": [
+          51.90445859186139,
+          0.0
+        ],
+        "deal_rate": [
+          0.6666666666666666,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          1.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.7785668788779209,
+          0.0
+        ],
+        "value": [
+          0.5190445859186139,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          5.666666666666667,
+          0.0
+        ],
+        "n": 3
+      },
+      "fast_conceder": {
+        "score": [
+          0.0,
+          0.0
+        ],
+        "deal_rate": [
+          0.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.0,
+          0.0
+        ],
+        "value": [
+          0.0,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          2,
+          0.0
+        ],
+        "n": 3
+      },
+      "unpredictable": {
+        "score": [
+          0.0,
+          0.0
+        ],
+        "deal_rate": [
+          0.0,
+          0.0
+        ],
+        "feasible_deal_rate": [
+          0.0,
+          0.0
+        ],
+        "margin_kept": [
+          0.0,
+          0.0
+        ],
+        "value": [
+          0.0,
+          0.0
+        ],
+        "policy": [
+          0,
+          0.0
+        ],
+        "truth": [
+          0,
+          0.0
+        ],
+        "deadlocks": [
+          0,
+          0.0
+        ],
+        "rounds": [
+          6.333333333333333,
+          0.0
+        ],
+        "n": 3
+      }
+    }
+  },
+  "fallback_error_rates": {
+    "fairdeal": 0.0
+  },
+  "valid_llm_run": true
+}
